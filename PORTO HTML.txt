@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Ir. Andreas Naben, S.Tr.T</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f172a;
+            --accent: #f97316;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigasi Header */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .btn-contact {
+            background: var(--primary);
+            color: white !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            transition: background 0.3s !important;
+        }
+
+        .btn-contact:hover { background: var(--primary-dark) !important; }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 5% 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 90vh;
+        }
+
+        .hero-text { flex: 1; }
+
+        .badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .hero-text h2 {
+            font-size: 1.3rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #1e293b;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--border);
+            color: var(--text-main);
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            background: #f1f5f9;
+        }
+
+        .profile-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border: 1px solid var(--border);
+            text-align: center;
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .profile-img-container {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            overflow: hidden;
+            border: 5px solid #eff6ff;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Section Global */
+        section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        /* Grid Keahlian */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 1.8rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: #eff6ff;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        /* Timeline Pengalaman */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        @media (min-width: 768px) {
+            .timeline::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 11px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 4px solid #ffffff;
+            box-shadow: 0 0 0 3px var(--border);
+            z-index: 2;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-dot { left: 50%; transform: translateX(-50%); }
+        }
+
+        .timeline-content {
+            margin-left: 50px;
+            background: var(--card-bg);
+            padding: 1.5rem 1.8rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        @media (min-width: 768px) {
+            .timeline-item:nth-child(odd) .timeline-content { margin-left: 0; margin-right: 55%; }
+            .timeline-item:nth-child(even) .timeline-content { margin-left: 55%; margin-right: 0; }
+        }
+
+        .timeline-year {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: #fff7ed;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Kontak Card */
+        .contact-card {
+            background: linear-gradient(135deg, var(--secondary) 0%, #1e293b 100%);
+            color: white;
+            padding: 3.5rem 2rem;
+            border-radius: 24px;
+            text-align: center;
+        }
+
+        .social-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .social-btn:hover {
+            background: white;
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 900px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding-top: 6rem; }
+            .hero-btns { justify-content: center; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <nav>
+        <a href="#" class="logo"><i class="fa-solid fa-helmet-safety"></i> <span>Ir. Andreas Naben</span></a>
+        <ul class="nav-links">
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#keahlian">Keahlian</a></li>
+            <li><a href="#pengalaman">Pengalaman</a></li>
+            <li><a href="#pendidikan">Pendidikan</a></li>
+            <li><a href="#kontak" class="btn-contact">Hubungi Saya</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="hero" id="tentang">
+        <div class="hero-text">
+            <span class="badge"><i class="fa-solid fa-building-columns"></i> Civil Engineer & Professional Surveyor</span>
+            <h1>Ir. Andreas Naben, S.Tr.T</h1>
+            <h2>Insinyur Sipil | Drone Pilot & GIS Specialist</h2>
+            <p>Berpengalaman dalam supervisi pembangunan infrastruktur gedung, bendungan, pengendali banjir, serta pemetaan topografi berbasis Total Station, Civil 3D, ArcGIS, dan FPV/Area Drone.</p>
+            <div class="hero-btns">
+                <a href="#pengalaman" class="btn-primary"><i class="fa-solid fa-briefcase"></i> Lihat Proyek</a>
+                <a href="#kontak" class="btn-outline"><i class="fa-solid fa-envelope"></i> Kontak</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="profile-card">
+                <div class="profile-img-container">
+                    <img src="foto_andreas.jpg" alt="Foto Ir. Andreas Naben, S.Tr.T">
+                </div>
+                <div class="profile-info">
+                    <h3>Ir. Andreas Naben, S.Tr.T</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> Kota Kupang, NTT</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Keahlian -->
+    <section id="keahlian">
+        <div class="section-title">
+            <h2>Keahlian Utama</h2>
+            <p>Penguasaan teknologi survey, pemetaan, serta perangkat lunak teknik sipil profesional</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                <div><h4>AutoCAD</h4><p style="font-size:0.85rem; color:var(--text-muted);">Desain & Technical Drawing</p></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                <div><h4>Civil 3D</h4><p style="font-size:0.85rem; color:var(--text-muted);">Permukaan & Infrastructure Design</p></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-globe"></i></div>
+                <div><h4>ArcGIS</h4><p style="font-size:0.85rem; color:var(--text-muted);">GIS & Analisis Spasial</p></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-crosshairs"></i></div>
+                <div><h4>Total Station</h4><p style="font-size:0.85rem; color:var(--text-muted);">Land Surveying & Topografi</p></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-drone"></i></div>
+                <div><h4>Drone Area & FPV</h4><p style="font-size:0.85rem; color:var(--text-muted);">Pemetaan Udara & Monitoring</p></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-file-excel"></i></div>
+                <div><h4>MS Office & Excel</h4><p style="font-size:0.85rem; color:var(--text-muted);">Manajemen Data & Analisis</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pengalaman -->
+    <section id="pengalaman">
+        <div class="section-title">
+            <h2>Pengalaman Proyek</h2>
+            <p>Rekam jejak kontribusi profesional dalam proyek teknik sipil & infrastruktur</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">2025 - 2026</span>
+                    <h3>Pembangunan Gedung RSU Muder Ignacia Soe TTS</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted);">Pelaksanaan & Pengawasan Konstruksi Gedung Rumah Sakit Umum.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">2024 - 2025</span>
+                    <h3>Pembangunan Gedung Auditorium UKAW Kupang</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted);">Konstruksi Gedung Auditorium UKAW Kupang.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">2023</span>
+                    <h3>Supervisi Pengendalian Banjir Sungai Noelmina</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted);">Supervisi pembangunan sarana pengendalian banjir Sungai Noelmina, Kab. Kupang.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">2022</span>
+                    <h3>Supervisi Remedial Bendungan Kritis NT II (Danau Tua)</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted);">Evaluasi teknis & pemulihan bendungan kritis di Pulau Rote.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak">
+        <div class="contact-card">
+            <h2>Mari Bekerjasama & Berkolaborasi</h2>
+            <p style="margin-bottom:2rem;">Hubungi saya untuk konsultasi proyek infrastruktur, survey topografi, pemetaan drone, atau kerjasama profesional lainnya.</p>
+            <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+                <a href="https://wa.me/6281238064382" target="_blank" class="social-btn"><i class="fa-brands fa-whatsapp" style="color:#25D366;"></i> +62 812-3806-4382</a>
+                <a href="mailto:andrenaben@gmail.com" class="social-btn"><i class="fa-solid fa-envelope" style="color:#ea4335;"></i> andrenaben@gmail.com</a>
+                <a href="https://tiktok.com/@andre_civilengineer" target="_blank" class="social-btn"><i class="fa-brands fa-tiktok"></i> @andre_civilengineer</a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align:center; padding:2rem; color:var(--text-muted); font-size:0.9rem;">
+        <p>&copy; 2026 Ir. Andreas Naben, S.Tr.T. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
